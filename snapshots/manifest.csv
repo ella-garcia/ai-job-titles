@@ -299,3 +299,11 @@ board_ashby,https://api.ashbyhq.com/posting-api/job-board/handshake,2026-11-30,r
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/langchain,2026-11-30,raw/boards/2026-11-30/ashby_langchain.json.gz,6b080f47d021ea1f4d1501bd384c7b030834cb613f78337ddc4bef44aae6268d,101,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/replit,2026-11-30,raw/boards/2026-11-30/ashby_replit.json.gz,656e373a2b661870372b05ebddc460a919b19420ec3ed62e3457e980a5bfe3ba,38,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/saronic,2026-11-30,raw/boards/2026-11-30/ashby_saronic.json.gz,d5ecc85b94fd55f9ba045a96c5a60889e51bcc539294207afae6ae85f739876f,311,scraped: aggregates only
+employer_amazon,amazon:amazon,2026-11-30,raw/employers/2026-11-30/amazon.jsonl.gz,952abbf767c739dcedecea24a9164193c443a527d9eeb8192a06ebce83cf0bbe,1700,scraped: aggregates only
+employer_capgemini,capgemini:capgemini,2026-11-30,raw/employers/2026-11-30/capgemini.jsonl.gz,5beb2d28088913e18b048aa44214d927ef9bcd157ead9bc671c226c595ed6eb1,1980,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:servicenow,2026-11-30,raw/employers/2026-11-30/servicenow.jsonl.gz,a4800c8f8c8977b7c67a5639f9f54a9cd3301c6bb73e867d63b7200a478d7ead,635,scraped: aggregates only
+employer_workday,workday:att,2026-11-30,raw/employers/2026-11-30/att.jsonl.gz,1acf2f68fac9bb440569eab3f2ae78f426736aef96a83670a4df6aa326c9b3be,389,scraped: aggregates only
+employer_workday,workday:tmobile,2026-11-30,raw/employers/2026-11-30/tmobile.jsonl.gz,3fc49e8d2919847ca5ddc294f7b0a3b0e3829a2a2cf9615fc60f6773e0db9447,845,scraped: aggregates only
+employer_successfactors,successfactors:telefonica,2026-11-30,raw/employers/2026-11-30/telefonica.jsonl.gz,cf8eee1451d32da2d0478983c5f5891213b1568f7cf435d6fe14cb8dad87c59c,82,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:telefonicatech,2026-11-30,raw/employers/2026-11-30/telefonicatech.jsonl.gz,f61fdaa41a8ce4e43dbb86e78acc1ecf9538e269fec58c4d1eacbdca0273208a,46,scraped: aggregates only
+employer_successfactors,successfactors:vodafone,2026-11-30,raw/employers/2026-11-30/vodafone.jsonl.gz,263aa45ffd3a44764bf5bb3f26676b61427e3c3c4d96c9dcbab9bed4f184f933,91,scraped: aggregates only
