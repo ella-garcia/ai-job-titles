@@ -367,3 +367,10 @@ board_ashby,https://api.ashbyhq.com/posting-api/job-board/handshake,2026-12-07,r
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/langchain,2026-12-07,raw/boards/2026-12-07/ashby_langchain.json.gz,71fd353693522950241f68217e41d31d34c67d410f28026108bbd15ffd761161,104,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/replit,2026-12-07,raw/boards/2026-12-07/ashby_replit.json.gz,195dfe147a6dd351a32446c9e075e5c21691d86ed84696fbf4aa19a2831aed53,36,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/saronic,2026-12-07,raw/boards/2026-12-07/ashby_saronic.json.gz,fb16fafb9f28c22ff58ab7388ad76892c652bd784ec36557c1a8ae9ba09508a6,323,scraped: aggregates only
+employer_amazon,amazon:amazon,2026-12-07,raw/employers/2026-12-07/amazon.jsonl.gz,93d1c51f5d8df33d5682485cfbe9d3d4ac30cf38219308b458ecfc6907fe2509,1714,scraped: aggregates only
+employer_capgemini,capgemini:capgemini,2026-12-07,raw/employers/2026-12-07/capgemini.jsonl.gz,ffe15e19a24c5b82d807f5c346986f04bd775685d3870fec8345bb4d5c3ab017,1982,scraped: aggregates only
+employer_workday,workday:salesforce,2026-12-07,raw/employers/2026-12-07/salesforce.jsonl.gz,6db3ba495fbdb9ca99866b2d38f438aa7483cf194ed1579ed887b1375acc4fe4,835,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:servicenow,2026-12-07,raw/employers/2026-12-07/servicenow.jsonl.gz,1fe6fad93f53bb31b194d2ecf8f5548b616ee418cb7689f653a5b11447c16196,0,scraped: aggregates only
+employer_successfactors,successfactors:telefonica,2026-12-07,raw/employers/2026-12-07/telefonica.jsonl.gz,0e4ce45600af8c2eb69901b3411de42fc8de000df21bdd3a0da353d382621114,99,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:telefonicatech,2026-12-07,raw/employers/2026-12-07/telefonicatech.jsonl.gz,cc570333b49206f60ccb4e5c6c05c40c0f85a8bb771fbd0527afabe4e10435fa,48,scraped: aggregates only
+employer_successfactors,successfactors:vodafone,2026-12-07,raw/employers/2026-12-07/vodafone.jsonl.gz,09f4b64e2f6e0b7431272dcd87337fe9b86266de3e87b4ba71653b9d309ee19a,100,scraped: aggregates only
