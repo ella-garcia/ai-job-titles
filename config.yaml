@@ -137,7 +137,7 @@ company_group:
 # Not reachable without a bot check or private API (do not work around it): Apple, Google, Meta, Tesla,
 # Deloitte, KPMG, EY, McKinsey, BCG, Bain, SAP. Cover them with H-1B LCA filings and Kaggle LinkedIn.
 employers:
-  amazon:         {group: mag7,       system: amazon}
+  amazon:         {group: mag7,       system: amazon, max_per_term: 1200}   # from 2026-12-14: "solutions architect" had ~1,059 hits, capped at 200
   microsoft:      {group: mag7,       system: microsoft, max_per_term: 50}   # rate-limits hard
   nvidia:         {group: mag7,       system: workday, host: nvidia.wd5, tenant: nvidia, site: NVIDIAExternalCareerSite}
   accenture:      {group: consulting, system: workday, host: accenture.wd103, tenant: accenture, site: AccentureCareers}

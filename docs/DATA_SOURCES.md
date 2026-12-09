@@ -42,6 +42,7 @@ The Magnificent 7, consulting firms, large tech and telcos run their own careers
 Things to know:
 
 - **Microsoft rate-limits hard**, especially from GitHub's servers. It is limited to one call every 10 seconds and 50 listings per term. When an employer stops on repeated HTTP 429, what it collected is saved as `<name>.partial.jsonl.gz` with `<name>.progress.json`, and the next run on the same day resumes from the last finished search term. The weekly workflow makes a second pass 15 minutes later; locally, re-run `make employers`.
+- **Amazon's cap was raised from 200 to 1,200 listings per term from the 2026-12-14 pull.** On 2026-12-09 amazon.jobs returned 1,059 hits for "solutions architect" (mostly AWS), but only the 200 it ranked highest were kept, about 185 SA postings a week. "Forward deployed" (152 hits) was never capped. Snapshots up to 2026-12-07 therefore undersample Amazon SA postings; from 2026-12-14 Amazon SA counts jump for this reason, not because Amazon is hiring more. The Q1 tests cap each company at 40 postings, so Amazon's weight in them does not change, but compare Amazon counts across this date with care.
 - **Some Workday listings have no job link** (seen at Accenture and T-Mobile); they are skipped.
 - **Keyword searches are samples.** Do not compare raw counts between boards and searches; compare shares within a company.
 - **Workday list pages hide locations** ("2 Locations"); the location comes from the posting details.
