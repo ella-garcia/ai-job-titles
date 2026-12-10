@@ -1,7 +1,7 @@
 # New role or new name? Testing whether the Forward Deployed Engineer is a rebranded Solutions Architect
 
 **Ella Garcia and Rishi Kashyap**
-IE University, MCSBT [verify: course name and session] · November 2026
+IE University, MCSBT [verify: course name and session] · December 2026
 
 *Working paper. Results marked exploratory were not pre-registered. All figures come from the project's own result files, listed in Appendix B.*
 
@@ -9,13 +9,13 @@ IE University, MCSBT [verify: course name and session] · November 2026
 
 ## Abstract
 
-AI companies advertise many new job titles, and a new title does not show that the work is new. This paper tests whether the Forward Deployed Engineer (FDE) is a new role or a Solutions Architect (SA) under another name. We remove job titles and company names from 18,562 job postings and ask whether a classifier can still tell FDE postings from SA postings. We read the result against two anchors: two names for one job, and two clearly different jobs. The method, labels and comparisons were frozen before the test data existed. On held-out postings from 57 companies the model had never seen, it separates FDE from SA with 0.907 accuracy (95% CI 0.87–0.94; chance 0.54). Within the same companies, accuracy is 0.796 on the development set and 0.750 on held-out data, the latter from only three companies. FDE postings describe building software in production, while SA postings describe selling. FDE is its own post-sales engineering job. Exploratory tests show it is no closer to SA than to software engineering: it separates from software engineers with 0.929 accuracy and from SA with 0.917, and a model trained without FDE postings places them with SA and with software engineers in equal shares (41% each). In an exploratory check with company descriptions removed, 4.3% of FDE postings read like SA postings. One pre-registered comparison cannot yet be run on held-out data, and we report it as open.
+AI companies advertise many new job titles, and a new title does not show that the work is new. This paper tests whether the Forward Deployed Engineer (FDE) is a new role or a Solutions Architect (SA) under another name. We remove job titles and company names from 23,335 job postings and ask whether a classifier can still tell FDE postings from SA postings. We read the result against two anchors: two names for one job, and two clearly different jobs. The method, labels and comparisons were frozen before the test data existed. On held-out postings from 61 companies the model had never seen, it separates FDE from SA with 0.917 accuracy (95% CI 0.88–0.95; chance 0.53). Within the same companies, accuracy is 0.796 on the development set and 0.831 on held-out data from six companies. FDE postings describe building software in production, while SA postings describe selling. FDE is its own post-sales engineering job. Exploratory tests show it is no closer to SA than to software engineering: it separates from software engineers with 0.929 accuracy and from SA with 0.917, and a model trained without FDE postings places them with SA and with software engineers in equal shares (41% each). That split held on postings collected after its reading rules were frozen (55% SA, 45% software engineer), on a small sample. A first signal, from three companies, puts FDE nearer technical consultants than SA. In an exploratory check with company descriptions removed, 4.3% of FDE postings read like SA postings. One pre-registered comparison cannot yet be run on held-out data, and we report it as open.
 
 ---
 
 ## 1. Introduction
 
-A classifier that cannot see a job's title or employer tells Forward Deployed Engineer postings from Solutions Architect postings 91% of the time, on 57 companies it never trained on. That number answers a question that title counts cannot.
+A classifier that cannot see a job's title or employer tells Forward Deployed Engineer postings from Solutions Architect postings 92% of the time, on 61 companies it never trained on. That number answers a question that title counts cannot.
 
 The usual way to study new AI jobs is to count titles. Forward Deployed Engineer, GTM Engineer, Deployment Strategist and Prompt Engineer all became common after ChatGPT's release in November 2022. But a count of titles measures what employers choose to call a job. It cannot separate a new role from an old role with a new name, because both produce the same rise in the count. Practitioner commentary reflects the confusion: some diagrams draw the FDE as a circle sitting almost exactly on top of the Solutions Architect [verify: source, The Pragmatic Engineer].
 
@@ -79,11 +79,11 @@ Postings come from four kinds of source, all collected through public endpoints 
 | Wayback Machine | Archived postings, 2011–2024 | 2,558 postings, 12 companies | Over-time analysis |
 | Hacker News "Who is hiring" | Hiring comments since 2011 | 94,117 comments | Not used in this paper |
 
-Boards are pulled weekly because a live board shows only today's jobs. Snapshots were taken on 13, 19, 23 and 25 November 2026. The scheduled pull of 16 November saved nothing: rate limits on several Workday career sites held the job past its time limit. The held-out data therefore starts on 19 November.
+Boards are pulled weekly because a live board shows only today's jobs. Snapshots were taken on 13, 19, 23, 25 and 30 November and 7 December 2026. The scheduled pull of 16 November saved nothing: rate limits on several Workday career sites held the job past its time limit. The held-out data therefore starts on 19 November.
 
 ### 3.2 Development and held-out sets
 
-The development set is the 13 November snapshot: 7,706 postings after cleaning. Every method choice was made on it. The held-out set is postings first seen in later snapshots, excluding any posting in the development set and any posting nearly identical to one (cosine similarity of 0.95 or more). It holds 10,856 postings.
+The development set is the 13 November snapshot: 7,706 postings after cleaning. Every method choice was made on it. The held-out set is postings first seen in later snapshots, excluding any posting in the development set and any posting nearly identical to one (cosine similarity of 0.95 or more). It holds 15,629 postings.
 
 Most held-out postings come from the 49 boards added after the freeze. The held-out set therefore tests transfer to new companies more than transfer to new weeks. That makes the all-companies result a strong test, and it leaves few companies for the within-company tests (Section 5.2).
 
@@ -160,31 +160,31 @@ The consultant test is a non-result. Only Amazon and Databricks had enough posti
 
 ### 5.2 Held-out set: the separation transfers to unseen companies
 
-The frozen protocol separates FDE from SA with 0.907 accuracy across 57 held-out companies.
+The frozen protocol separates FDE from SA with 0.917 accuracy across 61 held-out companies, and with 0.831 inside the six companies that posted both roles.
 
-**Table 3.** Held-out results (snapshots of 19, 23 and 25 Nov 2026; 10,856 postings)
+**Table 3.** Held-out results (snapshots of 19, 23, 25 and 30 Nov and 7 Dec 2026; 15,629 postings)
 
 | Test | Postings | Companies | Accuracy | 95% CI | Chance (95th pct) |
 | --- | --- | --- | --- | --- | --- |
-| FDE vs SA, same companies (headline) | 56 | 3 | 0.750 | 0.69–0.81 | 0.55 |
-| FDE vs SA, all companies | 504 | 57 | 0.907 | 0.87–0.94 | 0.54 |
+| FDE vs SA, same companies (headline) | 136 | 6 | 0.831 | 0.76–0.91 | 0.57 |
+| FDE vs SA, all companies | 648 | 61 | 0.917 | 0.88–0.95 | 0.53 |
 | SA "architect" vs "engineer" (near-synonym anchor) | n/a | 0 | not enough data | n/a | n/a |
-| SA vs PM (distinct anchor) | 282 | 8 | 0.950 | 0.92–0.99 | 0.55 |
-| FDE vs technical consultant | 50 | 2 | 0.560 | 0.53–0.63 | 0.58 |
+| SA vs PM (distinct anchor) | 346 | 10 | 0.957 | 0.94–0.98 | 0.55 |
+| FDE vs technical consultant | 72 | 3 | 0.667 | 0.56–0.82 | 0.57 |
 
-*Note.* This is the rerun of 25 November, which uses normalised titles (3 of 19,861 titles differ from version 4). The first held-out run, on 23 November with the exact version 4 labels and two snapshots, gave 0.923 for all companies (95% CI 0.88–0.96; 57 companies).
+*Note.* This is the rerun of 9 December, which uses normalised titles (3 of 19,861 titles differ from version 4). Earlier runs on fewer snapshots: 23 November, with the exact version 4 labels and two snapshots, gave 0.923 for all companies (57 companies); 25 November, with three snapshots, gave 0.907 for all companies (57 companies) and 0.750 for the headline (3 companies).
 
-The all-companies result is the strongest evidence in the paper. It comes from postings and employers that played no part in any method choice, and it is higher than the development figure of 0.850. The distinct anchor replicates at 0.950.
+The all-companies result is the strongest evidence in the paper. It comes from postings and employers that played no part in any method choice, and it is higher than the development figure of 0.850. The distinct anchor replicates at 0.957.
 
-The within-company headline is thin. Only Cloudflare, Databricks and Intercom posted at least 8 FDE and 8 SA postings in the new weeks. Their separability is 0.750, close to the development value of 0.796.
+The within-company headline now rests on six companies: Amazon, Capgemini, Cloudflare, Databricks, ElevenLabs and Intercom. Their separability is 0.831, close to the development value of 0.796. With three companies on 25 November the figure was 0.750 and swung between 0.59 and 0.89 across sampling seeds. With six it is steadier: mean 0.864 over 10 seeds, SD 0.040, range 0.79–0.93. Six companies is still a small base, so the bootstrap interval of 0.76–0.91 should be read as a floor on the uncertainty.
 
-That figure is less certain than its interval implies. The bootstrap interval of 0.69–0.81 resamples only three companies, so it is too narrow to trust. The spread across 10 sampling seeds is the better guide: mean 0.734, SD 0.106, range 0.59–0.89. In the first run, with two companies, the model predicted one class for every posting and scored exactly 0.500.
+One pre-registered comparison holds and two cannot be judged. No company has posted 8 new SA "architect" and 8 new SA "engineer" titles since the freeze, so the near-synonym anchor is missing and comparisons 1 and 3 cannot run. Comparison 2 holds: the headline is 0.126 below the distinct anchor (95% CI −0.20 to −0.04; Holm p = 0.004).
 
-Two pre-registered comparisons cannot be judged. No company has posted 8 new SA "architect" and 8 new SA "engineer" titles since the freeze, so the near-synonym anchor is missing and comparisons 1 and 3 cannot run. Comparison 2 holds: the headline is 0.20 below the distinct anchor (95% CI −0.27 to −0.14; Holm p = 0.001). Comparison 4 is again significant only because the consultant test is stuck near chance on two companies (Cloudflare and LangChain).
+Comparison 4 also holds, and for the first time the consultant test behind it learned something. FDE against technical consultants scores 0.667 on Amazon, Cloudflare and LangChain, above the chance level of 0.57, and 0.164 below the headline (95% CI −0.30 to −0.00; Holm p = 0.021). That fits the post-sales reading: consultants also deliver after a sale, so FDE postings are harder to tell from theirs than from SA postings. We treat it as a first signal, not a finding. Each fold trains on two companies and tests on the third, the inner loop chose the strongest regularisation in every fold, no term was stable across folds, and the lower end of the interval sits at chance.
 
-A sensitivity run with a 5% boilerplate threshold gives 0.897 for all companies (95% CI 0.86–0.94; 52 companies). The main result does not depend on leftover company text.
+A sensitivity run with a 5% boilerplate threshold, on the 25 November held-out data, gives 0.897 for all companies (95% CI 0.86–0.94; 52 companies). The main result does not depend on leftover company text.
 
-**Assessment:** the separation of FDE from SA **replicates** across companies. The within-company test is **thin**, and comparison 1 is **open**.
+**Assessment:** the separation of FDE from SA **replicates** across companies and, on six companies, **within** them. Comparison 1 is **open**, and the consultant result is a **signal**.
 
 ### 5.3 What separates the two roles
 
@@ -218,9 +218,9 @@ FDE might be a rename of a role other than SA. We tested three candidates on the
 
 FDE is about as far from Solutions Architects as from Solutions Engineers. The within-company gap between 0.704 and 0.795 is not significant (difference 95% CI −0.33 to 0.37), which supports pooling them as SA. Support engineers are further from FDE than SA is: their postings turn on issues, troubleshooting, incidents and root causes.
 
-Customer Engineer cannot be assessed separately. The corpus holds one posting with that title, because its main user, Google Cloud, is not among the sources. Technical consultants remain untested for the reason given in Section 5.1.
+Customer Engineer cannot be assessed separately. The corpus holds one posting with that title, because its main user, Google Cloud, is not among the sources. Technical consultants were untested on the development set (Section 5.1); on held-out data they give only a first signal (Section 5.2).
 
-**Assessment:** no tested predecessor reads like FDE. The consultant reading is **not yet tested**.
+**Assessment:** no tested predecessor reads like FDE. The consultant reading has a **first signal** on three companies.
 
 ### 5.5 Over time (exploratory)
 
@@ -275,7 +275,7 @@ Three employers stand out afterwards: Cloudflare (3 of 8), Capgemini (4 of 15) a
 
 **Assessment:** mislabelled FDE postings are **rare** and **concentrated**. Company descriptions, left in, would have overstated them almost twofold.
 
-### 5.7 Against engineering roles (exploratory)
+### 5.7 Against engineering roles (exploratory, with a confirmation run)
 
 FDE is as far from software engineering as it is from SA. Every rival tested so far faces customers, and the terms that pull a posting towards FDE (production, deploy, build, agent) also fill ordinary software engineering postings. So "FDE separates from SA" fits three readings: FDE is a new job (R1), software engineering placed with the customer (R2), or a hybrid of SA's customer work and software engineering's delivery (R3). A written specification fixed the groups, tests and reading rules before the first run; it was not pre-registered.
 
@@ -318,34 +318,54 @@ A placement test asks where FDE postings land when the model has never seen an F
 
 The control works: SA postings land on SA 92% of the time. FDE postings split evenly between SA and software engineering, and almost none land on support or consulting.
 
-Under the specification's rule this reads R3, a hybrid of SA and software engineering, on both data sets. That reading needs a caveat. The rule first applied its thresholds to mean probabilities, which read R1 (no class above 0.40) but sat close to their boundaries and flipped between runs. On 27 November, after both runs had been read, the rule was switched to top-class shares with the same thresholds, and the full specification was then frozen with a hash, as the main protocol was (Section 4.5). The R3 reading is therefore exploratory. Postings first seen after 25 November are the confirmation set.
+Under the specification's rule this reads R3, a hybrid of SA and software engineering, on both data sets. That reading needs a caveat. The rule first applied its thresholds to mean probabilities, which read R1 (no class above 0.40) but sat close to their boundaries and flipped between runs. On 27 November, after both runs had been read, the rule was switched to top-class shares with the same thresholds, and the full specification was then frozen with a hash, as the main protocol was (Section 4.5). Postings first seen after 25 November are the confirmation set.
+
+The confirmation run kept the hybrid reading. It used only postings first seen on 30 November and 7 December (1,954 postings; 38 FDE postings from 14 companies) and ran once, under the frozen rules.
+
+**Table 10.** Engineering-role tests on the confirmation set (postings first seen after 25 Nov 2026)
+
+| Test | Confirmation set | All snapshots (Tables 8 and 9) |
+| --- | --- | --- |
+| E1 FDE vs SWE, all companies | 0.908 (0.80–0.99; 21) | 0.929 (0.90–0.96; 70) |
+| E2 SA vs SWE, all companies | 0.940 (0.88–1.00; 35) | 0.965 (0.93–0.99; 67) |
+| E3 FDE vs ML engineer, all companies | 0.767 (0.59–1.00; 14) | 0.929 (0.89–0.96; 64) |
+| E5 FDE vs SA, all companies | 0.789 (0.64–0.94; 20) | 0.917 (0.88–0.95; 70) |
+| E5 FDE vs SA without strategist titles, all companies | 0.838 (0.72–0.96; 18) | 0.913 (0.87–0.95; 69) |
+| E4 placement: FDE postings with SA top | 55% (27–80%) | 41% (27–57%) |
+| E4 placement: FDE postings with SWE top | 45% (20–74%) | 41% (22–61%) |
+| E4 SA control: SA postings with SA top | 88% | 92% |
+
+*Note.* Accuracy with 95% CI and number of companies. Consultant was dropped from the placement model for lack of companies. Same-company and strategist tests had too few companies to run. Chance (95th percentile) is 0.57 to 0.63, higher than in Table 8 because the samples are smaller.
+
+The frozen rules read R1 for software engineering (FDE vs SWE above 0.85 and above FDE vs SA) and R3 for placement: FDE postings land on SA or software engineering and nowhere else, while the SA control still lands on SA. FDE against SA (0.789) and against ML engineers (0.767) fall below their earlier values, but both intervals are wide, and FDE against SA averages 0.882 across sampling seeds, so neither contradicts the main result. Dropping strategists moves FDE against SA by 0.049, above the specification's 0.04 threshold, so both versions are reported. The seniority gap is 11 points (42% of FDE titles against 53% of SWE titles), below the threshold for a senior-only rerun.
 
 Strategist titles (Deployment and Forward Deployed Strategist; 103 postings at 17 companies) sit between SA and FDE engineers. They separate from each only weakly (0.650 for both) and are 0.26 closer to SA than FDE engineers are (95% CI −0.47 to −0.05; Holm p = 0.012). Their postings say strategic, scope, executive and discovery. Dropping them barely moves FDE against SA (−0.004 on all snapshots), so they do not drive the main result. Both same-company strategist tests had two to four companies and predicted one class: non-results.
 
-**Assessment:** FDE is **not** software engineering under another name, and **neither parent is nearer** than the other. The placement test reads FDE as a **hybrid** of SA and software engineering, on a rule amended after the data were seen.
+**Assessment:** FDE is **not** software engineering under another name, and **neither parent is nearer** than the other. The placement test reads FDE as a **hybrid** of SA and software engineering, and the reading held on postings collected after its rule was frozen, on a small sample.
 
 ## 6. Synthesis
 
-The evidence is strongest where the claim is broadest and weakest where it is most controlled.
+The evidence is strongest where the claim is broadest. The most controlled tests, within companies and on postings collected after the second freeze, now agree with it but rest on few companies.
 
-**Table 10.** Status of each claim
+**Table 11.** Status of each claim
 
 | Claim | Evidence | Status |
 | --- | --- | --- |
-| FDE postings differ from SA postings | 0.907 on 57 held-out companies; 0.850 on 21 development companies | **Supported** |
+| FDE postings differ from SA postings | 0.917 on 61 held-out companies; 0.850 on 21 development companies | **Supported** |
 | The difference is post-sales engineering against pre-sales | Stable terms on both data sets | **Supported** |
-| FDE differs from SA inside the same company | 0.796 on 5 development companies; 0.750 on 3 held-out companies | **Thin** on held-out data |
+| FDE differs from SA inside the same company | 0.796 on 5 development companies; 0.831 on 6 held-out companies (seed SD 0.04) | **Supported**, on few companies |
 | FDE is more separable from SA than two names for one job | +0.27, Holm p = 0.002 on development data; anchor missing on held-out data | **Open** on held-out data |
-| FDE is less separable from SA than PM is | −0.15 (development), −0.20 (held-out), both significant | **Supported** |
+| FDE is less separable from SA than PM is | −0.15 (development), −0.13 (held-out), both significant | **Supported** |
 | FDE is not a renamed support engineer | 0.975 on 17 companies | **Supported**, exploratory |
-| FDE is not a renamed technical consultant | Two companies in each data set | **Not tested** |
+| FDE is not a renamed technical consultant | Near-synonym anchor missing on held-out data | **Not tested** |
+| FDE is closer to technical consultants than to SA | 0.667 against 0.831 on held-out data, Holm p = 0.021; three companies, no stable terms | **Signal** |
 | The FDE role moved away from SA over time | P(FDE) 0.39 to 0.67; SA flat | **Suggestive** |
 | Few FDE postings are SA work under an FDE title | 4.3% of 624 postings score as SA-like, in three employers | **Suggestive**, exploratory |
 | FDE is not software engineering under another name | 0.929 on 70 companies; 0.867 on 12 same companies; 0.942 on senior titles | **Supported**, exploratory |
-| FDE is a hybrid of SA and software engineering | Top class for 41% of FDE postings each; rule amended after the data were seen | **Suggestive**, exploratory; confirmation pending |
+| FDE is a hybrid of SA and software engineering | Top class for 41% of FDE postings each; 55% SA and 45% SWE on the confirmation set (38 postings) | **Supported** on a small confirmation set |
 | Strategist titles do not drive the FDE result | Dropping them moves FDE vs SA by −0.004 | **Supported**, exploratory |
 
-The paper's main finding is that FDE is a distinct post-sales engineering job. Exploratory tests place it between SA and software engineering, nearer neither.
+The paper's main finding is that FDE is a distinct post-sales engineering job. It sits between SA and software engineering, nearer neither, and a first signal puts technical consultants nearer still.
 
 ## 7. Implications and next steps
 
@@ -354,7 +374,7 @@ The findings change how a new title should be read, and they set the order of th
 ### 7.1 Implications
 
 1. Job seekers should read the posting before the title. An FDE posting that talks about demos, deals and accounts describes SA work, whatever it is called (Section 5.3). Such postings are rare, about 4% of FDE postings, and concentrated in a few employers (Section 5.6).
-2. Employers should expect the FDE title to signal engineering. Across 57 held-out companies the title is attached to production work (Section 5.2), so using it for a pre-sales role sets an expectation that the posting text contradicts.
+2. Employers should expect the FDE title to signal engineering. Across 61 held-out companies the title is attached to production work (Section 5.2), so using it for a pre-sales role sets an expectation that the posting text contradicts.
 3. Engineers weighing an FDE role should expect customer work as well as engineering. FDE postings separate from software engineering postings on customer, travel, engagement and outcomes (Section 5.7).
 4. Researchers should not count titles as roles, and should test a new title against predecessors on more than one side. FDE looked like "not SA" until software engineering was added as a second candidate. The masked-text test applies to GTM Engineer, Prompt Engineer and other new titles, each against its own candidate predecessor and its own two anchors (Section 2.2).
 
@@ -362,24 +382,24 @@ The findings change how a new title should be read, and they set the order of th
 
 Each step has a condition that must be met before it runs. The thresholds are our proposal and were not pre-registered.
 
-**Table 11.** Remaining tests and their conditions
+**Table 12.** Remaining tests and their conditions
 
 | Step | Action | Condition to run | Closes |
 | --- | --- | --- | --- |
 | 1 | Rerun the held-out protocol with the near-synonym anchor | At least 4 companies with 8 new SA "architect" and 8 new SA "engineer" postings, as on the development set | Comparisons 1 and 3 (Section 5.2) |
-| 2 | Rerun the consultant test | At least 4 companies with 8 FDE and 8 technical-consultant postings | The untested consultant reading (Sections 5.1 and 5.4) |
+| 2 | Rerun the consultant test | At least 4 companies with 8 FDE and 8 technical-consultant postings (3 on 7 Dec) | Whether the consultant signal holds (Sections 5.2 and 5.4) |
 | 3 | Label 150 postings by hand, two annotators, agreement reported as Cohen's kappa | Before any new protocol version is frozen | The unaudited title rules (Section 8) |
-| 4 | Confirmation run of the engineering-role tests (`explore_swe --confirm`) | Postings first seen after 25 Nov; the frozen hash must match | The R3 reading and the amended placement rule (Section 5.7) |
-| 5 | Read 20 FDE postings placed on SA, 20 placed on SWE and 10 Applied AI Engineer postings by hand | Before the confirmation run is written up | Whether placement reflects the work described |
+| 4 | Confirmation run of the engineering-role tests (`explore_swe --confirm`) | Done on 9 Dec 2026 (30 Nov and 7 Dec snapshots) | R3 held (Section 5.7); same-company versions still need data |
+| 5 | Read 20 FDE postings placed on SA, 20 placed on SWE and 10 Applied AI Engineer postings by hand | Before the hybrid reading is published | Whether placement reflects the work described |
 | 6 | Apply the test to title growth, duplicate postings and AI-washing | After steps 1 to 5 | The project's remaining research questions |
 
 ## 8. Limitations
 
-The results have specific limits. Within-company evidence on held-out data rests on three companies, and its bootstrap interval understates the uncertainty. The near-synonym anchor is missing on held-out data, so the central pre-registered comparison is confirmed only on development data. The consultant test has two companies in each data set and shows nothing either way. Most held-out postings come from boards added after the freeze, so the held-out set tests new companies more than new time periods, and its snapshots span seven days. Labels come from title rules that no human has yet audited against a hand-labelled set. The sources over-represent AI-native firms and a few large employers. Google Cloud, the main user of the Customer Engineer title, is absent, and rate limits left several Workday career sites only partly collected. Posting text is written by employers, so it measures how a job is advertised, not the work as performed. The classifier uses word counts and cannot see pay, seniority or reporting lines. Only English postings are included. The over-time analysis depends on which pages the Wayback Machine kept. The title check uses a cut-off of 0.4 that was not pre-registered, and its per-company counts are small. A title-normalisation change after the freeze altered 3 of 19,861 labels in the held-out rerun. The engineering-role tests are exploratory throughout: their placement rule was switched after the data were read, the 19–25 November snapshots had already been used for the main tests, and software engineer postings come from more companies and skew more senior than FDE postings. Strategist titles come mostly from four employers, and both same-company strategist tests failed for lack of companies.
+The results have specific limits. Within-company evidence on held-out data rests on six companies, and its bootstrap interval understates the uncertainty. The near-synonym anchor is missing on held-out data, so the central pre-registered comparison is confirmed only on development data. The consultant test has two companies in development and three in held-out data, where its signal has no stable terms. Most held-out postings come from boards added after the freeze, so the held-out set tests new companies more than new time periods, and its snapshots span three weeks (19 November to 7 December). Labels come from title rules that no human has yet audited against a hand-labelled set. The sources over-represent AI-native firms and a few large employers. Google Cloud, the main user of the Customer Engineer title, is absent, and rate limits left several Workday career sites only partly collected. Amazon's careers search returned at most 200 results per term until 7 December, about 200 of 1,059 hits for "solutions architect", so Amazon SA postings are undersampled; the limit was raised to 1,200 from the 14 December pull. Posting text is written by employers, so it measures how a job is advertised, not the work as performed. The classifier uses word counts and cannot see pay, seniority or reporting lines. Only English postings are included. The over-time analysis depends on which pages the Wayback Machine kept. The title check uses a cut-off of 0.4 that was not pre-registered, and its per-company counts are small. A title-normalisation change after the freeze altered 3 of 19,861 labels in the held-out rerun. Most engineering-role tests are exploratory: their placement rule was switched after the data were read, and the 19–25 November snapshots had already been used for the main tests. Their confirmation set holds 38 FDE postings from 14 companies, too few for same-company tests, and software engineer postings come from more companies and skew more senior than FDE postings. Strategist titles come mostly from four employers, and both same-company strategist tests failed for lack of companies.
 
 ## 9. Conclusion
 
-Forward Deployed Engineer is not a Solutions Architect under a new name. With titles and employers hidden, the two are separable on companies the model never saw, and the words that separate them describe different work: shipping software into production against supporting a sale. The two roles remain neighbours, less separable from each other than either is from product management. Nor is FDE software engineering with a new title: it is as far from software engineers as from SA, and in exploratory tests its postings divide between the two. The FDE is best read as a hybrid, an engineer who ships production software and also carries the customer relationship. What we cannot yet show on held-out data is the size of the gap inside a single company, because too few companies have posted both roles since the freeze. That test is frozen and waiting for data.
+Forward Deployed Engineer is not a Solutions Architect under a new name. With titles and employers hidden, the two are separable on companies the model never saw, and the words that separate them describe different work: shipping software into production against supporting a sale. The two roles remain neighbours, less separable from each other than either is from product management. Nor is FDE software engineering with a new title: it is as far from software engineers as from SA, and its postings divide between the two, a split that held on postings collected after the rule was frozen. The FDE is best read as a hybrid, an engineer who ships production software and also carries the customer relationship. The gap with SA now holds inside six companies as well as across sixty-one. What we cannot yet show on held-out data is how that gap compares with two names for one job, because too few companies have posted both kinds of SA title since the freeze. That test is frozen and waiting for data.
 
 ---
 
