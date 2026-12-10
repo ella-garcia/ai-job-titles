@@ -178,7 +178,8 @@ held-out companies were never in the development set.
   "Headline < distinct" is formally significant (Holm p = 0.001) only because the headline is stuck at 0.50,
   and "consultant < headline" is not significant. These are non-results, not evidence either way.
 - **Next:** `make q1-final --rerun` as weekly pulls add postings, until the same-company tests reach the
-  number of companies the development set had (four or five).
+  number of companies the development set had (four or five). Reached on 9 Dec (six companies); the
+  near-synonym anchor is still waiting.
 
 **Rerun with the 2026-11-25 snapshot (boards, plus Amazon, Capgemini and Salesforce; the other employers
 stopped at Workday rate limits).** 10,856 held-out postings. Earlier results are kept with a timestamp in
@@ -204,6 +205,34 @@ stopped at Workday rate limits).** 10,856 held-out postings. Earlier results are
   company has posted 8+ new SA "architect" and 8+ new SA "engineer" titles since the freeze; most of their SA
   postings were already in the development set.
 - **All companies:** 0.907 (57 companies).
+
+**Rerun with the 2026-11-30 and 2026-12-07 snapshots (run 2026-12-09; current `final_results.json`).**
+15,629 held-out postings from five snapshots (19 Nov to 7 Dec). Normalised titles, as above. The 25 Nov
+result is kept as `final_results_20261209_105046.json`.
+
+| Test | Postings | Companies | Accuracy | 95% CI | Chance (95th pct) |
+| --- | --- | --- | --- | --- | --- |
+| FDE vs SA, same companies (headline) | 136 | 6 | 0.831 | 0.76–0.91 | 0.57 |
+| FDE vs SA, all companies | 648 | 61 | 0.917 | 0.88–0.95 | 0.53 |
+| SA "architect" vs "engineer" (near-synonym anchor) | — | — | not enough data | | |
+| SA vs product manager (distinct anchor) | 346 | 10 | 0.957 | 0.94–0.98 | 0.55 |
+| FDE vs technical consultant | 72 | 3 | 0.667 | 0.56–0.82 | 0.57 |
+
+- **The headline now rests on six companies:** Amazon, Capgemini, Cloudflare, Databricks, ElevenLabs and
+  Intercom. FDE vs SA within the same companies is 0.83, close to the development set's 0.80, and much steadier
+  across the 10 sampling seeds: mean 0.86, sd 0.04 (0.79 to 0.93), against sd 0.11 with three companies.
+- **Headline < distinct holds** (−0.126, 95% CI −0.20 to −0.04, Holm p = 0.004).
+- **Consultant < headline holds and is now interpretable, as a first signal** (−0.164, 95% CI −0.30 to
+  −0.00, Holm p = 0.021). For the first time the consultant test learns something: 0.667 on Amazon, Cloudflare
+  and LangChain, above chance. FDE is harder to tell from technical consultants than from SA. Keep it modest:
+  each fold trains on two companies, the inner loop chose C = 0.1 in every fold, no term is stable across
+  folds, and the interval's lower end sits at chance.
+- **Headline > near-synonym still cannot run:** no company has posted 8+ new SA "architect" and 8+ new SA
+  "engineer" titles since the freeze.
+- **All companies:** 0.917 (61 companies). The boilerplate sensitivity run below is from the 25 Nov data.
+- **Amazon SA postings are undersampled up to 7 Dec:** the amazon.jobs search kept 200 of about 1,059
+  "solutions architect" hits. The cap is 1,200 from the 14 Dec pull (PR #24); the 40-per-company cap in the
+  tests means Amazon's weight does not change.
 
 **Boilerplate sensitivity (exploratory, 5% threshold instead of 30%):** all companies 0.897 (0.86–0.94, 52
 companies), distinct 0.966, headline 0.554 (still two companies). The all-companies result does not depend on
@@ -313,3 +342,28 @@ consultant 0.10 / 1%, support 0.07 / 1%. SA postings, the control, land on SA 92
   snapshots (201 senior FDE, 792 senior SWE postings), senior-only FDE vs SWE is 0.942 (0.89–0.98; 50
   companies; seeds 0.95 ± 0.01), slightly above the 0.929 for all titles, so seniority does not explain E1.
   The senior same-company version has 2 companies and predicts one class: a non-result.
+
+**Confirmation run (`--confirm`, run once on 2026-12-09; `data/runs/q1/explore_swe_confirm.json`).** Postings
+first seen after the 25 Nov freeze, from the 30 Nov and 7 Dec snapshots: 1,954 postings (38 FDE from 14
+companies, 128 SA, 100 software engineer, 15 ML, 13 support, 20 consultant, 6 Applied AI). The rules hash
+matched the frozen record.
+
+| Test | Confirmation | All snapshots (exploratory) |
+| --- | --- | --- |
+| E1 FDE vs software engineer, all companies | 0.908 (0.80–0.99; 21 cos) | 0.929 |
+| E2 SA vs software engineer, all companies | 0.940 (0.88–1.00; 35 cos) | 0.965 |
+| E3 FDE vs ML / AI engineer, all companies | 0.767 (0.59–1.00; 14 cos) | 0.929 |
+| E5 FDE vs SA, all companies (with / without strategists) | 0.789 / 0.838 | 0.917 / 0.913 |
+| E4 placement, share of FDE postings with SA / SWE top | 55% (27–80%) / 45% (20–74%) | 41% / 41% |
+| E4 SA control, share with SA top | 88% | 92% |
+
+- **Readings under the frozen rules:** E1 reads R1 for software engineering; **E4 reads R3, a hybrid of SA and
+  software engineering**. FDE postings land on SA or software engineering and never on ML or support; the SA
+  control still lands on SA. The hybrid reading holds on postings the amended rule never saw.
+- **Lower FDE vs SA (0.789) and FDE vs ML (0.767):** both intervals are wide, and FDE vs SA averages 0.882
+  across seeds, so neither contradicts the main result. Dropping strategists moves FDE vs SA by 0.049, over
+  the spec's 0.04 threshold, so both versions are reported.
+- **Not run:** same-company tests, strategist tests (8 postings) and the consultant class had too few
+  companies. Seniority gap is 11 points (42% FDE vs 53% SWE), under the threshold for the senior rerun.
+- **Do not rerun `--confirm` casually:** it is the one-shot test of the frozen rules. Hand checks (20 FDE
+  postings placed on SA, 20 on SWE, 10 Applied AI) are still to do before the hybrid reading is published.
