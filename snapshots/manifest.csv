@@ -502,3 +502,9 @@ board_ashby,https://api.ashbyhq.com/posting-api/job-board/handshake,2026-12-21,r
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/langchain,2026-12-21,raw/boards/2026-12-21/ashby_langchain.json.gz,b5e8ca3e15c8482660b0404ea58ca1d3f5142531fd5238805786311282c2f3ee,101,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/replit,2026-12-21,raw/boards/2026-12-21/ashby_replit.json.gz,75491d7ae641b53f25c7997cc8b542433b4cb6220fec5ea6980c488b6102943a,33,scraped: aggregates only
 board_ashby,https://api.ashbyhq.com/posting-api/job-board/saronic,2026-12-21,raw/boards/2026-12-21/ashby_saronic.json.gz,f3bb0e2bda16354b1875aa3f14350bb9ae48909cdc9b9f7fa5c168b280c2b74e,324,scraped: aggregates only
+employer_amazon,amazon:amazon,2026-12-21,raw/employers/2026-12-21/amazon.jsonl.gz,e3fff702bb2c38067ab507c807d2e747a503e789af8e013c333dcbd7af2eea37,3067,scraped: aggregates only
+employer_workday,workday:salesforce,2026-12-21,raw/employers/2026-12-21/salesforce.jsonl.gz,9db971411b5423042d9b907775f7b9bdeaf7e8235f256227f9fbb9f5dffed727,817,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:servicenow,2026-12-21,raw/employers/2026-12-21/servicenow.jsonl.gz,deb367e0a092196219edaebeb6d1d71b063985a205af08f81423f6559b08a6d5,1,scraped: aggregates only
+employer_successfactors,successfactors:telefonica,2026-12-21,raw/employers/2026-12-21/telefonica.jsonl.gz,2037869b491a963c3bd572978531c092c3fd16688e1218ed1ad8719508c9dda0,99,scraped: aggregates only
+employer_smartrecruiters,smartrecruiters:telefonicatech,2026-12-21,raw/employers/2026-12-21/telefonicatech.jsonl.gz,ce3926f9d7c53d4a38de1c49bd642600aae1f73546e5792981a109b284dace0f,58,scraped: aggregates only
+employer_successfactors,successfactors:vodafone,2026-12-21,raw/employers/2026-12-21/vodafone.jsonl.gz,ae2d79da27bfaaa9f94175e1939617c90ccc49424935c419bbeb48d79dabdbba,76,scraped: aggregates only
